@@ -19,7 +19,7 @@
     <p id="message-text" class="message-text"></p>
   </div>
 
-  <!-- Age counter -->
+  <!-- Age counter + search bar (centered as a unit) -->
   <main id="main-content" class="main-content">
     <div id="setup-prompt" class="setup-prompt hidden">
       <p>Enter your date of birth in settings to begin.</p>
@@ -53,6 +53,14 @@
         <span class="unit-number" id="num-seconds">0</span>
         <span class="unit-label">Seconds</span>
       </div>
+    </div>
+    <div id="search-bar" class="search-bar hidden">
+      <form id="search-form" class="search-form">
+        <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" id="search-input" class="search-input" placeholder="Search the web…" autocomplete="off" spellcheck="false" />
+      </form>
     </div>
   </main>
 

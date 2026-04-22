@@ -271,6 +271,17 @@ function initSettingsDrawer(currentSettings, onSave) {
     }
   );
   appearSection.appendChild(modeSeg);
+
+  // Search bar toggle
+  appearSection.appendChild(el('div', { class: 'field-label', style: 'margin-top:0.9rem;margin-bottom:0.4rem' }, 'Search bar'));
+  appearSection.appendChild(el('div', { class: 'toggle-row' },
+    el('span', { class: 'toggle-row-label' }, 'Show search bar'),
+    makeToggle('show-search', draft.showSearch !== false, (val) => {
+      draft.showSearch = val;
+      const bar = document.getElementById('search-bar');
+      if (bar) bar.classList.toggle('hidden', !val);
+    })
+  ));
   body.appendChild(appearSection);
 
   // ── Motivational Messages ──────────────────────────────────────────

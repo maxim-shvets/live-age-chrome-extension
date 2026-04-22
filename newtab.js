@@ -21,6 +21,7 @@ const DEFAULT_SETTINGS = {
   bgColor: 'lavender',
   theme: 'auto',
   font: 'Poppins',
+  showSearch: true,
   showMessages: true,
   messageRotation: 'timed',
   messageInterval: 8,
@@ -238,6 +239,7 @@ function renderPage() {
     ageCounter.classList.remove('hidden');
     setupPrompt.classList.add('hidden');
     settingsBtn.classList.remove('pulse');
+    $('search-bar').classList.toggle('hidden', !settings.showSearch);
     startCounter();
     startMessageCycling();
   }
@@ -253,6 +255,13 @@ function boot() {
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
     mq.addEventListener('change', () => {
       if (settings.theme === 'auto') applyAppearance(settings);
+    });
+
+    // Search
+    $('search-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = $('search-input').value.trim();
+      if (q) window.location.href = `https://www.google.com/search?q=${encodeURIComponent(q)}`;
     });
 
     // Open / close settings drawer
