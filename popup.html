@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Life Clock</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup-wrap">
+    <div class="popup-header">
+      <img src="icons/icon48.png" class="popup-icon" alt="" />
+      <span class="popup-name">Life Clock</span>
+    </div>
+    <div class="popup-row">
+      <span class="popup-label" id="status-label">On</span>
+      <label class="toggle">
+        <input type="checkbox" id="enabled-toggle" checked />
+        <span class="toggle-track"></span>
+      </label>
+    </div>
+    <p class="popup-note hidden" id="popup-note">
+      New tab shows a blank page while off. Disable the extension from
+      <a href="#" id="open-ext-link">chrome://extensions</a> to restore Chrome's default.
+    </p>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

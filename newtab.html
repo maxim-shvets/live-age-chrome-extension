@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Life Clock</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="newtab.css" />
+</head>
+<body data-theme="light" data-color="lavender" data-font="Poppins">
+
+  <!-- Motivational message -->
+  <div id="message-area" class="message-area">
+    <p id="message-text" class="message-text"></p>
+  </div>
+
+  <!-- Age counter -->
+  <main id="main-content" class="main-content">
+    <div id="setup-prompt" class="setup-prompt hidden">
+      <p>Enter your date of birth in settings to begin.</p>
+    </div>
+    <div id="age-counter" class="age-counter hidden">
+      <div class="unit-col" id="col-years">
+        <span class="unit-number" id="num-years">0</span>
+        <span class="unit-label">Years</span>
+      </div>
+      <div class="unit-col" id="col-months">
+        <span class="unit-number" id="num-months">0</span>
+        <span class="unit-label">Months</span>
+      </div>
+      <div class="unit-col" id="col-weeks">
+        <span class="unit-number" id="num-weeks">0</span>
+        <span class="unit-label">Weeks</span>
+      </div>
+      <div class="unit-col" id="col-days">
+        <span class="unit-number" id="num-days">0</span>
+        <span class="unit-label">Days</span>
+      </div>
+      <div class="unit-col" id="col-hours">
+        <span class="unit-number" id="num-hours">0</span>
+        <span class="unit-label">Hours</span>
+      </div>
+      <div class="unit-col" id="col-minutes">
+        <span class="unit-number" id="num-minutes">0</span>
+        <span class="unit-label">Minutes</span>
+      </div>
+      <div class="unit-col" id="col-seconds">
+        <span class="unit-number" id="num-seconds">0</span>
+        <span class="unit-label">Seconds</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- Settings button -->
+  <button id="settings-btn" class="settings-btn" title="Settings" aria-label="Open settings">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="3"/>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+    </svg>
+  </button>
+
+  <!-- Settings drawer scrim -->
+  <div id="settings-scrim" class="settings-scrim hidden"></div>
+
+  <!-- Settings drawer -->
+  <div id="settings-drawer" class="settings-drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <h2 class="drawer-title">Settings</h2>
+      <button id="drawer-close" class="drawer-close" aria-label="Close settings">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawer-body">
+      <!-- Injected by settings.js -->
+    </div>
+  </div>
+
+  <script src="settings.js"></script>
+  <script src="newtab.js"></script>
+</body>
+</html>
