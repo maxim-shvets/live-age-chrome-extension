@@ -284,6 +284,42 @@ function initSettingsDrawer(currentSettings, onSave) {
   ));
   body.appendChild(appearSection);
 
+  // ── Counter ────────────────────────────────────────────────────────
+  const counterSection = el('div', { class: 'settings-section' },
+    el('p', { class: 'section-label' }, 'Counter')
+  );
+
+  function syncCounterDisplay() {
+    const secondsOnly = !!draft.secondsOnly;
+    const showMs = !!draft.showMilliseconds;
+    const breakdown = document.getElementById('counter-breakdown');
+    const totalSec  = document.getElementById('counter-total-seconds');
+    const colMs     = document.getElementById('col-ms');
+    const totalMs   = document.getElementById('num-total-ms');
+    if (breakdown) breakdown.classList.toggle('hidden', secondsOnly);
+    if (totalSec)  totalSec.classList.toggle('hidden', !secondsOnly);
+    if (colMs)     colMs.classList.toggle('hidden', !showMs || secondsOnly);
+    if (totalMs)   totalMs.classList.toggle('hidden', !showMs || !secondsOnly);
+  }
+
+  counterSection.appendChild(el('div', { class: 'toggle-row' },
+    el('span', { class: 'toggle-row-label' }, 'Seconds only'),
+    makeToggle('seconds-only', !!draft.secondsOnly, (val) => {
+      draft.secondsOnly = val;
+      syncCounterDisplay();
+    })
+  ));
+
+  counterSection.appendChild(el('div', { class: 'toggle-row' },
+    el('span', { class: 'toggle-row-label' }, 'Show milliseconds'),
+    makeToggle('show-ms', !!draft.showMilliseconds, (val) => {
+      draft.showMilliseconds = val;
+      syncCounterDisplay();
+    })
+  ));
+
+  body.appendChild(counterSection);
+
   // ── Motivational Messages ──────────────────────────────────────────
   const msgSection = el('div', { class: 'settings-section' },
     el('p', { class: 'section-label' }, 'Motivational Messages')

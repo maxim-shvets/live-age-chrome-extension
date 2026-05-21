@@ -22,6 +22,8 @@ const DEFAULT_SETTINGS = {
   theme: 'auto',
   font: 'Poppins',
   showSearch: true,
+  secondsOnly: false,
+  showMilliseconds: false,
   showMessages: true,
   messageRotation: 'timed',
   messageInterval: 8,
@@ -149,15 +151,29 @@ function tick() {
   const birthUtcMs = parseBirthUtcMs(settings.birthDate, settings.birthTime, settings.birthTimezone);
   if (birthUtcMs === null) return;
 
-  const age = computeAge(birthUtcMs, settings.currentTimezone);
+  const nowMs = Date.now();
+  const elapsedMs = nowMs - birthUtcMs;
+  const ms = elapsedMs % 1000;
 
-  $('num-years').textContent   = age.years;
-  $('num-months').textContent  = age.months;
-  $('num-weeks').textContent   = age.weeks;
-  $('num-days').textContent    = age.days;
-  $('num-hours').textContent   = age.hours;
-  $('num-minutes').textContent = pad(age.minutes);
-  $('num-seconds').textContent = pad(age.seconds);
+  if (settings.secondsOnly) {
+    const totalSeconds = Math.floor(elapsedMs / 1000);
+    $('num-total-seconds').textContent = totalSeconds.toLocaleString();
+    if (settings.showMilliseconds) {
+      $('num-total-ms').textContent = '.' + String(ms).padStart(3, '0');
+    }
+  } else {
+    const age = computeAge(birthUtcMs, settings.currentTimezone);
+    $('num-years').textContent   = age.years;
+    $('num-months').textContent  = age.months;
+    $('num-weeks').textContent   = age.weeks;
+    $('num-days').textContent    = age.days;
+    $('num-hours').textContent   = age.hours;
+    $('num-minutes').textContent = pad(age.minutes);
+    $('num-seconds').textContent = pad(age.seconds);
+    if (settings.showMilliseconds) {
+      $('num-ms').textContent = String(ms).padStart(3, '0');
+    }
+  }
 }
 
 // ─── Messages ─────────────────────────────────────────────────────────
@@ -212,7 +228,8 @@ function stopMessageCycling() {
 function startCounter() {
   stopCounter();
   tick();
-  tickInterval = setInterval(tick, 1000);
+  const interval = settings.showMilliseconds ? 50 : 1000;
+  tickInterval = setInterval(tick, interval);
 }
 
 function stopCounter() {
@@ -240,6 +257,14 @@ function renderPage() {
     setupPrompt.classList.add('hidden');
     settingsBtn.classList.remove('pulse');
     $('search-bar').classList.toggle('hidden', !settings.showSearch);
+
+    const secondsOnly = !!settings.secondsOnly;
+    const showMs = !!settings.showMilliseconds;
+    $('counter-breakdown').classList.toggle('hidden', secondsOnly);
+    $('counter-total-seconds').classList.toggle('hidden', !secondsOnly);
+    $('col-ms').classList.toggle('hidden', !showMs || secondsOnly);
+    $('num-total-ms').classList.toggle('hidden', !showMs || !secondsOnly);
+
     startCounter();
     startMessageCycling();
   }

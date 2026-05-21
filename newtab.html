@@ -25,33 +25,45 @@
       <p>Enter your date of birth in settings to begin.</p>
     </div>
     <div id="age-counter" class="age-counter hidden">
-      <div class="unit-col" id="col-years">
-        <span class="unit-number" id="num-years">0</span>
-        <span class="unit-label">Years</span>
+      <div id="counter-breakdown" class="counter-breakdown">
+        <div class="unit-col" id="col-years">
+          <span class="unit-number" id="num-years">0</span>
+          <span class="unit-label">Years</span>
+        </div>
+        <div class="unit-col" id="col-months">
+          <span class="unit-number" id="num-months">0</span>
+          <span class="unit-label">Months</span>
+        </div>
+        <div class="unit-col" id="col-weeks">
+          <span class="unit-number" id="num-weeks">0</span>
+          <span class="unit-label">Weeks</span>
+        </div>
+        <div class="unit-col" id="col-days">
+          <span class="unit-number" id="num-days">0</span>
+          <span class="unit-label">Days</span>
+        </div>
+        <div class="unit-col" id="col-hours">
+          <span class="unit-number" id="num-hours">0</span>
+          <span class="unit-label">Hours</span>
+        </div>
+        <div class="unit-col" id="col-minutes">
+          <span class="unit-number" id="num-minutes">0</span>
+          <span class="unit-label">Minutes</span>
+        </div>
+        <div class="unit-col" id="col-seconds">
+          <span class="unit-number" id="num-seconds">0</span>
+          <span class="unit-label">Seconds</span>
+        </div>
+        <div class="unit-col hidden" id="col-ms">
+          <span class="unit-number" id="num-ms">000</span>
+          <span class="unit-label">ms</span>
+        </div>
       </div>
-      <div class="unit-col" id="col-months">
-        <span class="unit-number" id="num-months">0</span>
-        <span class="unit-label">Months</span>
-      </div>
-      <div class="unit-col" id="col-weeks">
-        <span class="unit-number" id="num-weeks">0</span>
-        <span class="unit-label">Weeks</span>
-      </div>
-      <div class="unit-col" id="col-days">
-        <span class="unit-number" id="num-days">0</span>
-        <span class="unit-label">Days</span>
-      </div>
-      <div class="unit-col" id="col-hours">
-        <span class="unit-number" id="num-hours">0</span>
-        <span class="unit-label">Hours</span>
-      </div>
-      <div class="unit-col" id="col-minutes">
-        <span class="unit-number" id="num-minutes">0</span>
-        <span class="unit-label">Minutes</span>
-      </div>
-      <div class="unit-col" id="col-seconds">
-        <span class="unit-number" id="num-seconds">0</span>
-        <span class="unit-label">Seconds</span>
+      <div id="counter-total-seconds" class="counter-total-seconds hidden">
+        <span class="total-seconds-number">
+          <span id="num-total-seconds">0</span><span id="num-total-ms" class="total-ms-suffix hidden">.000</span>
+        </span>
+        <span class="unit-label">seconds alive</span>
       </div>
     </div>
     <div id="search-bar" class="search-bar hidden">
